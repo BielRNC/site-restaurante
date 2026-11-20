@@ -3,9 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${nomeRestaurante}">Restaurante</title>
+    <title th:text="${nome}">Restaurante</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Olá, mundo! Bem-vindo ao <span th:text="${nomeRestaurante}">Restaurante</span></h1>
+
+    <header class="topo">
+        <span class="logo" th:text="${nome}">Restaurante</span>
+        <nav>
+            <a href="#destaques">Pratos</a>
+            <a href="#ambiente">Ambiente</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <h1 th:text="${nome}">Restaurante</h1>
+                <p th:text="${slogan}">Slogan</p>
+                <a class="botao" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Falar pelo WhatsApp</a>
+            </div>
+            <img class="prato" th:src="@{/img/hero.png}" alt="Espeto de picanha na brasa">
+        </section>
+
+        <section class="destaques" id="destaques">
+            <h2>Direto da brasa</h2>
+            <div class="cards">
+                <div class="card">
+                    <img th:src="@{/img/espeto.png}" alt="Espeto de carne grelhada">
+                    <div class="card-texto">
+                        <h3>Espetos no rodízio</h3>
+                        <p>Cortes servidos na mesa, direto do espeto.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img th:src="@{/img/linguica.png}" alt="Linguiças grelhadas">
+                    <div class="card-texto">
+                        <h3>Linguiça na brasa</h3>
+                        <p>Grelhada no ponto, dourada por fora.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img th:src="@{/img/buffet.png}" alt="Buffet variado">
+                    <div class="card-texto">
+                        <h3>Buffet variado</h3>
+                        <p>Pratos quentes, saladas e acompanhamentos.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img th:src="@{/img/bife.png}" alt="Bife com batatas assadas">
+                    <div class="card-texto">
+                        <h3>Cortes especiais</h3>
+                        <p>Carnes selecionadas, com acompanhamentos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="galeria" id="ambiente">
+            <h2>Nosso ambiente</h2>
+            <div class="grade">
+                <img th:src="@{/img/fachada.png}" alt="Fachada da churrascaria">
+                <img th:src="@{/img/salao.png}" alt="Salão da churrascaria">
+                <img th:src="@{/img/saladas.png}" alt="Buffet de saladas">
+                <img th:src="@{/img/ambiente.png}" alt="Salão e buffet">
+            </div>
+        </section>
+
+        <section class="info" id="contato">
+            <div>
+                <h2>Horários</h2>
+                <p th:text="${horarioSemana}">Horário</p>
+                <p th:text="${horarioFim}">Horário</p>
+            </div>
+            <div>
+                <h2>Onde estamos</h2>
+                <p th:text="${endereco}">Endereço</p>
+                <p th:text="${telefone}">Telefone</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© <span th:text="${nome}">Restaurante</span> - Todos os direitos reservados</p>
+    </footer>
+
 </body>
 </html>
