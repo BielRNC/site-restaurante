@@ -7,12 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
     <header class="topo">
         <span class="logo" th:text="${nome}">Restaurante</span>
         <nav>
+            <a href="#sobre">Sobre</a>
             <a href="#destaques">Pratos</a>
             <a href="#ambiente">Ambiente</a>
             <a href="#contato">Contato</a>
@@ -21,68 +23,99 @@
 
     <main>
         <section class="hero">
-            <div>
+            <div class="hero-conteudo">
+                <span class="etiqueta">Rodízio &amp; Buffet</span>
                 <h1 th:text="${nome}">Restaurante</h1>
                 <p th:text="${slogan}">Slogan</p>
-                <a class="botao" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Falar pelo WhatsApp</a>
+                <div class="botoes">
+                    <a class="botao" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Falar pelo WhatsApp</a>
+                    <a class="botao contorno" href="#destaques">Ver os pratos</a>
+                </div>
             </div>
-            <img class="prato" th:src="@{/img/hero.png}" alt="Espeto de picanha na brasa">
+        </section>
+
+        <div class="faixa">
+            <div class="trilho">
+                <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
+                <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
+            </div>
+        </div>
+
+        <section class="split revelar" id="sobre">
+            <img th:src="@{/img/fachada.png}" alt="Fachada da churrascaria" loading="lazy">
+            <div class="split-texto">
+                <h2>Do fogo<br>para a mesa</h2>
+                <p>Aqui o churrasco é feito do jeito que a gente gosta: carnes selecionadas, assadas na brasa e servidas direto do espeto, no seu ponto.</p>
+                <p>Complete o prato no buffet, com saladas, pratos quentes e acompanhamentos, num ambiente acolhedor para a família e os amigos.</p>
+                <a class="botao" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva|">Reservar uma mesa</a>
+            </div>
         </section>
 
         <section class="destaques" id="destaques">
-            <h2>Direto da brasa</h2>
+            <h2 class="revelar">Direto da brasa</h2>
             <div class="cards">
-                <div class="card">
-                    <img th:src="@{/img/espeto.png}" alt="Espeto de carne grelhada">
+                <div class="card revelar">
+                    <img th:src="@{/img/espeto.png}" alt="Espeto de carne grelhada" loading="lazy">
                     <div class="card-texto">
                         <h3>Espetos no rodízio</h3>
                         <p>Cortes servidos na mesa, direto do espeto.</p>
                     </div>
                 </div>
-                <div class="card">
-                    <img th:src="@{/img/linguica.png}" alt="Linguiças grelhadas">
+                <div class="card revelar">
+                    <img th:src="@{/img/linguica.png}" alt="Linguiças grelhadas" loading="lazy">
                     <div class="card-texto">
                         <h3>Linguiça na brasa</h3>
                         <p>Grelhada no ponto, dourada por fora.</p>
                     </div>
                 </div>
-                <div class="card">
-                    <img th:src="@{/img/buffet.png}" alt="Buffet variado">
-                    <div class="card-texto">
-                        <h3>Buffet variado</h3>
-                        <p>Pratos quentes, saladas e acompanhamentos.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <img th:src="@{/img/bife.png}" alt="Bife com batatas assadas">
+                <div class="card revelar">
+                    <img th:src="@{/img/bife.png}" alt="Bife com batatas assadas" loading="lazy">
                     <div class="card-texto">
                         <h3>Cortes especiais</h3>
                         <p>Carnes selecionadas, com acompanhamentos.</p>
                     </div>
                 </div>
+                <div class="card revelar">
+                    <img th:src="@{/img/buffet.png}" alt="Buffet quente" loading="lazy">
+                    <div class="card-texto">
+                        <h3>Pratos quentes</h3>
+                        <p>Arroz, acompanhamentos e fritas na hora.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="split inverso fundo-escuro revelar">
+            <img th:src="@{/img/saladas.png}" alt="Buffet de saladas" loading="lazy">
+            <div class="split-texto">
+                <h2>Buffet<br>variado</h2>
+                <p>Saladas frescas, legumes, pratos quentes e acompanhamentos para montar o prato do seu jeito.</p>
+                <p>Tudo organizado, abastecido o tempo todo e pensado para combinar com o churrasco.</p>
             </div>
         </section>
 
         <section class="galeria" id="ambiente">
-            <h2>Nosso ambiente</h2>
+            <h2 class="revelar">Nosso ambiente</h2>
             <div class="grade">
-                <img th:src="@{/img/fachada.png}" alt="Fachada da churrascaria">
-                <img th:src="@{/img/salao.png}" alt="Salão da churrascaria">
-                <img th:src="@{/img/saladas.png}" alt="Buffet de saladas">
-                <img th:src="@{/img/ambiente.png}" alt="Salão e buffet">
+                <img class="revelar" th:src="@{/img/salao.png}" alt="Salão da churrascaria" loading="lazy">
+                <img class="revelar" th:src="@{/img/ambiente.png}" alt="Salão e buffet" loading="lazy">
+                <img class="revelar" th:src="@{/img/fachada.png}" alt="Entrada da churrascaria" loading="lazy">
             </div>
         </section>
 
         <section class="info" id="contato">
-            <div>
+            <div class="revelar">
                 <h2>Horários</h2>
-                <p th:text="${horarioSemana}">Horário</p>
-                <p th:text="${horarioFim}">Horário</p>
+                <p th:text="${horarioAlmoco}">Almoço</p>
+                <p th:text="${horarioJantar}">Jantar</p>
+                <p th:text="${horarioFechado}">Segunda: fechado</p>
             </div>
-            <div>
+            <div class="revelar">
                 <h2>Onde estamos</h2>
                 <p th:text="${endereco}">Endereço</p>
-                <p th:text="${telefone}">Telefone</p>
+                <p><a style="color:inherit" th:href="|tel:${telefoneLink}|" th:text="${telefone}">Telefone</a></p>
+                <a class="botao escuro" th:href="${mapa}" target="_blank" rel="noopener">Como chegar</a>
+                <a class="botao escuro" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Chamar no WhatsApp</a>
             </div>
         </section>
     </main>
@@ -90,6 +123,21 @@
     <footer>
         <p>© <span th:text="${nome}">Restaurante</span> - Todos os direitos reservados</p>
     </footer>
+
+    <a class="zap" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|" aria-label="Chamar no WhatsApp">💬</a>
+
+    <script>
+        var itens = document.querySelectorAll('.revelar');
+        var observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (entrada) {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('visivel');
+                    observador.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        itens.forEach(function (item) { observador.observe(item); });
+    </script>
 
 </body>
 </html>

@@ -12,9 +12,12 @@ public class HomeController {
     @Value("${restaurante.slogan}") private String slogan;
     @Value("${restaurante.whatsapp}") private String whatsapp;
     @Value("${restaurante.telefone}") private String telefone;
+    @Value("${restaurante.telefone-link}") private String telefoneLink;
     @Value("${restaurante.endereco}") private String endereco;
-    @Value("${restaurante.horario-semana}") private String horarioSemana;
-    @Value("${restaurante.horario-fim}") private String horarioFim;
+    @Value("${restaurante.mapa}") private String mapa;
+    @Value("${restaurante.horario-almoco}") private String horarioAlmoco;
+    @Value("${restaurante.horario-jantar}") private String horarioJantar;
+    @Value("${restaurante.horario-fechado}") private String horarioFechado;
 
     @GetMapping("/")
     public String home(Model model) {
@@ -22,9 +25,12 @@ public class HomeController {
         model.addAttribute("slogan", slogan);
         model.addAttribute("whatsapp", whatsapp);
         model.addAttribute("telefone", telefone);
+        model.addAttribute("telefoneLink", telefoneLink);
         model.addAttribute("endereco", endereco);
-        model.addAttribute("horarioSemana", horarioSemana);
-        model.addAttribute("horarioFim", horarioFim);
+        model.addAttribute("mapa", mapa);
+        model.addAttribute("horarioAlmoco", horarioAlmoco);
+        model.addAttribute("horarioJantar", horarioJantar);
+        model.addAttribute("horarioFechado", horarioFechado);
         return "index";
     }
 }
