@@ -1,143 +1,202 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${nome}">Restaurante</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${nome}">Restaurante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/scroll.css}">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="progresso" id="progresso"></div>
 
-    <header class="topo">
-        <span class="logo" th:text="${nome}">Restaurante</span>
-        <nav>
-            <a href="#sobre">Sobre</a>
-            <a href="#destaques">Pratos</a>
-            <a href="#ambiente">Ambiente</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
+<nav class="pontos" aria-label="Seções da página">
+  <a href="#topo" data-s="topo"><span>Início</span></a>
+  <a href="#sobre" data-s="sobre"><span>Sobre</span></a>
+  <a href="#destaques" data-s="destaques"><span>Pratos</span></a>
+  <a href="#casa" data-s="casa"><span>Destaques</span></a>
+  <a href="#reserva" data-s="reserva"><span>Reservar</span></a>
+  <a href="#ambiente" data-s="ambiente"><span>Ambiente</span></a>
+  <a href="#contato" data-s="contato"><span>Contato</span></a>
+</nav>
 
-    <main>
-        <section class="hero">
-            <div class="hero-conteudo">
-                <span class="etiqueta">Rodízio &amp; Buffet</span>
-                <h1 th:text="${nome}">Restaurante</h1>
-                <p th:text="${slogan}">Slogan</p>
-                <div class="botoes">
-                    <a class="botao" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Falar pelo WhatsApp</a>
-                    <a class="botao contorno" href="#destaques">Ver os pratos</a>
-                </div>
-            </div>
-        </section>
+<header class="topo">
+  <span class="logo" th:text="${nome}">Restaurante</span>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#destaques">Pratos</a>
+    <a href="#reserva">Reservar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
 
-        <div class="faixa">
-            <div class="trilho">
-                <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
-                <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
-            </div>
-        </div>
+<main>
+  <section class="hero" id="topo">
+    <div class="hero-conteudo">
+      <span class="status" id="status">Verificando horário…</span>
+      <span class="etiqueta">Rodízio &amp; Buffet</span>
+      <h1 th:text="${nome}">Restaurante</h1>
+      <p th:text="${slogan}">Slogan</p>
+      <div class="botoes">
+        <a class="botao" href="#reserva">Reservar mesa</a>
+        <a class="botao contorno" href="#destaques">Ver os pratos</a>
+      </div>
+    </div>
+    <a class="rolar" href="#sobre" aria-label="Rolar para baixo"><i></i>Role</a>
+  </section>
 
-        <section class="split revelar" id="sobre">
-            <img th:src="@{/img/fachada.png}" alt="Fachada da churrascaria" loading="lazy">
-            <div class="split-texto">
-                <h2>Do fogo<br>para a mesa</h2>
-                <p>Aqui o churrasco é feito do jeito que a gente gosta: carnes selecionadas, assadas na brasa e servidas direto do espeto, no seu ponto.</p>
-                <p>Complete o prato no buffet, com saladas, pratos quentes e acompanhamentos, num ambiente acolhedor para a família e os amigos.</p>
-                <a class="botao" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Quero%20fazer%20uma%20reserva|">Reservar uma mesa</a>
-            </div>
-        </section>
+  <div class="faixa"><div class="trilho">
+    <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
+    <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
+  </div></div>
 
-        <section class="destaques" id="destaques">
-            <h2 class="revelar">Direto da brasa</h2>
-            <div class="cards">
-                <div class="card revelar">
-                    <img th:src="@{/img/espeto.png}" alt="Espeto de carne grelhada" loading="lazy">
-                    <div class="card-texto">
-                        <h3>Espetos no rodízio</h3>
-                        <p>Cortes servidos na mesa, direto do espeto.</p>
-                    </div>
-                </div>
-                <div class="card revelar">
-                    <img th:src="@{/img/linguica.png}" alt="Linguiças grelhadas" loading="lazy">
-                    <div class="card-texto">
-                        <h3>Linguiça na brasa</h3>
-                        <p>Grelhada no ponto, dourada por fora.</p>
-                    </div>
-                </div>
-                <div class="card revelar">
-                    <img th:src="@{/img/bife.png}" alt="Bife com batatas assadas" loading="lazy">
-                    <div class="card-texto">
-                        <h3>Cortes especiais</h3>
-                        <p>Carnes selecionadas, com acompanhamentos.</p>
-                    </div>
-                </div>
-                <div class="card revelar">
-                    <img th:src="@{/img/buffet.png}" alt="Buffet quente" loading="lazy">
-                    <div class="card-texto">
-                        <h3>Pratos quentes</h3>
-                        <p>Arroz, acompanhamentos e fritas na hora.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section class="split" id="sobre">
+    <img class="revelar cortina zoom" th:src="@{/img/fachada.png}" alt="Fachada da churrascaria" loading="lazy">
+    <div class="split-texto revelar">
+      <h2>Do fogo<br>para a mesa</h2>
+      <p>Aqui o churrasco é feito do jeito que a gente gosta: carnes selecionadas, assadas na brasa e servidas direto do espeto, no seu ponto.</p>
+      <p>Complete o prato no buffet, num ambiente acolhedor para a família e os amigos.</p>
+      <a class="botao" href="#reserva">Reservar uma mesa</a>
+    </div>
+  </section>
 
-        <section class="split inverso fundo-escuro revelar">
-            <img th:src="@{/img/saladas.png}" alt="Buffet de saladas" loading="lazy">
-            <div class="split-texto">
-                <h2>Buffet<br>variado</h2>
-                <p>Saladas frescas, legumes, pratos quentes e acompanhamentos para montar o prato do seu jeito.</p>
-                <p>Tudo organizado, abastecido o tempo todo e pensado para combinar com o churrasco.</p>
-            </div>
-        </section>
+  <section class="destaques" id="destaques">
+    <h2 class="revelar">Direto da brasa</h2>
+    <div class="abas revelar">
+      <button class="aba ativa" data-f="todos">Todos</button>
+      <button class="aba" data-f="rodizio">Rodízio</button>
+      <button class="aba" data-f="buffet">Buffet</button>
+    </div>
+    <div class="cards">
+      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/espeto.png}" alt="Espeto de carne" loading="lazy"><span class="tag">Rodízio</span></div><div class="card-texto"><h3>Espetos no rodízio</h3><p>Cortes servidos na mesa, direto do espeto.</p></div></div>
+      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/linguica.png}" alt="Linguiças grelhadas" loading="lazy"><span class="tag">Brasa</span></div><div class="card-texto"><h3>Linguiça na brasa</h3><p>Grelhada no ponto, dourada por fora.</p></div></div>
+      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/bife.png}" alt="Bife com batatas" loading="lazy"><span class="tag">Cortes</span></div><div class="card-texto"><h3>Cortes especiais</h3><p>Carnes selecionadas, com acompanhamentos.</p></div></div>
+      <div class="card" data-c="buffet"><div class="foto"><img class="zoom" th:src="@{/img/buffet.png}" alt="Buffet quente" loading="lazy"><span class="tag">Buffet</span></div><div class="card-texto"><h3>Pratos quentes</h3><p>Arroz, acompanhamentos e fritas na hora.</p></div></div>
+      <div class="card" data-c="buffet"><div class="foto"><img class="zoom" th:src="@{/img/saladas.png}" alt="Buffet de saladas" loading="lazy"><span class="tag">Buffet</span></div><div class="card-texto"><h3>Saladas</h3><p>Folhas, legumes e complementos.</p></div></div>
+    </div>
+  </section>
 
-        <section class="galeria" id="ambiente">
-            <h2 class="revelar">Nosso ambiente</h2>
-            <div class="grade">
-                <img class="revelar" th:src="@{/img/salao.png}" alt="Salão da churrascaria" loading="lazy">
-                <img class="revelar" th:src="@{/img/ambiente.png}" alt="Salão e buffet" loading="lazy">
-                <img class="revelar" th:src="@{/img/fachada.png}" alt="Entrada da churrascaria" loading="lazy">
-            </div>
-        </section>
+  <section class="posters pin" id="casa">
+    <div class="pin-box">
+      <h2>Destaques da casa</h2>
+      <div class="posters-grade">
+        <img class="zoom" th:src="@{/img/chamas.png}" alt="Qualidade pura, sabor único">
+        <img class="zoom" th:src="@{/img/chopp.png}" alt="O chopp mais gelado da cidade">
+        <img class="zoom" th:src="@{/img/tropeiro.png}" alt="Tropeiro, só se for da Porto">
+      </div>
+      <div class="pin-barra"><span></span></div>
+    </div>
+  </section>
 
-        <section class="info" id="contato">
-            <div class="revelar">
-                <h2>Horários</h2>
-                <p th:text="${horarioAlmoco}">Almoço</p>
-                <p th:text="${horarioJantar}">Jantar</p>
-                <p th:text="${horarioFechado}">Segunda: fechado</p>
-            </div>
-            <div class="revelar">
-                <h2>Onde estamos</h2>
-                <p th:text="${endereco}">Endereço</p>
-                <p><a style="color:inherit" th:href="|tel:${telefoneLink}|" th:text="${telefone}">Telefone</a></p>
-                <a class="botao escuro" th:href="${mapa}" target="_blank" rel="noopener">Como chegar</a>
-                <a class="botao escuro" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Chamar no WhatsApp</a>
-            </div>
-        </section>
-    </main>
+  <section class="reserva" id="reserva">
+    <h2 class="revelar">Reserve sua mesa</h2>
+    <form id="formReserva" class="revelar" th:data-zap="${whatsapp}">
+      <input id="rNome" placeholder="Seu nome" aria-label="Seu nome" required>
+      <div class="linha">
+        <select id="rPessoas" aria-label="Pessoas"></select>
+        <input id="rData" type="date" aria-label="Data" required>
+        <input id="rHora" type="time" aria-label="Horário" required>
+      </div>
+      <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </section>
 
-    <footer>
-        <p>© <span th:text="${nome}">Restaurante</span> - Todos os direitos reservados</p>
-    </footer>
+  <section class="galeria" id="ambiente">
+    <h2 class="revelar">Nosso ambiente</h2>
+    <div class="grade">
+      <img class="revelar cortina zoom" th:src="@{/img/salao.png}" alt="Salão" loading="lazy">
+      <img class="revelar cortina zoom" th:src="@{/img/ambiente.png}" alt="Salão e buffet" loading="lazy">
+      <img class="revelar cortina zoom" th:src="@{/img/picanha.png}" alt="Picanha na mesa" loading="lazy">
+    </div>
+  </section>
 
-    <a class="zap" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|" aria-label="Chamar no WhatsApp">💬</a>
+  <section class="info" id="contato">
+    <div class="info-texto revelar">
+      <h2>Horários</h2>
+      <p th:text="${horarioAlmoco}">Almoço</p>
+      <p th:text="${horarioJantar}">Jantar</p>
+      <p th:text="${horarioFechado}">Segunda: fechado</p>
+      <h2 class="sub">Onde estamos</h2>
+      <p th:text="${endereco}">Endereço</p>
+      <p><a class="tel" th:href="|tel:${telefoneLink}|" th:text="${telefone}">Telefone</a></p>
+      <div class="acoes">
+        <a class="botao escuro" th:href="${mapa}" target="_blank" rel="noopener">Como chegar</a>
+        <a class="botao escuro" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="mapa revelar">
+      <iframe th:src="@{https://maps.google.com/maps(output='embed',q=${endereco})}" loading="lazy" title="Mapa"></iframe>
+    </div>
+  </section>
+</main>
 
-    <script>
-        var itens = document.querySelectorAll('.revelar');
-        var observador = new IntersectionObserver(function (entradas) {
-            entradas.forEach(function (entrada) {
-                if (entrada.isIntersecting) {
-                    entrada.target.classList.add('visivel');
-                    observador.unobserve(entrada.target);
-                }
-            });
-        }, { threshold: 0.15 });
-        itens.forEach(function (item) { observador.observe(item); });
-    </script>
+<footer><p>© <span th:text="${nome}">Restaurante</span> - Todos os direitos reservados</p></footer>
+<a class="zap" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">💬 WhatsApp</a>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
+<script>
+// Revelar ao rolar + barra de progresso
+var io = new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
+}, { threshold: .12 });
+document.querySelectorAll('.revelar, .card').forEach(function (el) { el.classList.add('revelar'); io.observe(el); });
+addEventListener('scroll', function () {
+  var h = document.documentElement;
+  document.getElementById('progresso').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+});
+
+// Abas do cardápio
+document.querySelectorAll('.aba').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.aba').forEach(function (x) { x.classList.remove('ativa'); });
+    b.classList.add('ativa');
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.classList.toggle('oculto', b.dataset.f !== 'todos' && c.dataset.c !== b.dataset.f);
+    });
+  });
+});
+
+// Foto ampliada
+var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+document.querySelectorAll('.zoom').forEach(function (i) {
+  i.addEventListener('click', function () { lbImg.src = i.src; lb.classList.add('aberto'); });
+});
+lb.addEventListener('click', function () { lb.classList.remove('aberto'); });
+addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('aberto'); });
+
+// Aberto agora (horário de Brasília)
+(function () {
+  var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  var dia = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
+  var aberto = dia !== 1 && ((m >= 660 && m < 870) || (m >= 1140 && m < 1380));
+  var txt;
+  if (aberto) txt = 'Aberto agora';
+  else if (dia === 1) txt = 'Fechado hoje · abre amanhã às 11h';
+  else if (m < 660) txt = 'Fechado · abre às 11h';
+  else if (m < 1140) txt = 'Fechado · abre às 19h';
+  else txt = dia === 0 ? 'Fechado · abre terça às 11h' : 'Fechado · abre amanhã às 11h';
+  var s = document.getElementById('status');
+  s.textContent = txt;
+  s.className = 'status ' + (aberto ? 'aberto' : 'fechado');
+})();
+
+// Reserva pelo WhatsApp
+var sel = document.getElementById('rPessoas');
+for (var i = 1; i <= 12; i++) sel.add(new Option(i + (i === 1 ? ' pessoa' : ' pessoas'), i));
+sel.value = 2;
+document.getElementById('rData').min = new Date().toISOString().split('T')[0];
+var f = document.getElementById('formReserva');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var data = document.getElementById('rData').value.split('-').reverse().join('/');
+  var t = 'Olá! Quero reservar uma mesa. Nome: ' + document.getElementById('rNome').value +
+          '. Pessoas: ' + sel.value + '. Data: ' + data + ' às ' + document.getElementById('rHora').value + '.';
+  window.open('https://wa.me/' + f.dataset.zap + '?text=' + encodeURIComponent(t), '_blank');
+});
+</script>
+<script th:src="@{/js/scroll.js}"></script>
 </body>
 </html>
