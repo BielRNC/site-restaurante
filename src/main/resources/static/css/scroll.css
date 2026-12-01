@@ -1,6 +1,10 @@
 /* ===== Efeitos de rolagem ===== */
-.hero{position:relative}
 .topo{transition:transform .35s ease}
+
+/* Hero com foto que aproxima */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--escuro)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url('/img/hero.webp') center/cover no-repeat;transform:scale(var(--z,1));transform-origin:center;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(35,24,21,.92),rgba(35,24,21,.65) 60%,rgba(35,24,21,.3))}
 
 /* Indicador "Role" */
 .rolar{position:absolute;left:50%;bottom:1.6rem;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--creme);text-decoration:none;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
@@ -15,16 +19,31 @@
 .pontos a span{position:absolute;right:1.7rem;top:50%;translate:0 -50%;white-space:nowrap;background:var(--escuro);color:var(--creme);font-size:.75rem;font-weight:600;padding:.25rem .7rem;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
 .pontos a:hover span{opacity:1}
 
-/* Barra de progresso da rolagem horizontal (só aparece no modo fixo) */
+/* Barra de progresso da rolagem horizontal */
 .pin-barra{display:none}
 
 /* Cards em sequência */
 .js .card.revelar{transition-delay:calc(var(--i,0) * 90ms),calc(var(--i,0) * 90ms),0s,0s}
 
-/* Fotos: surgem com zoom suave (sem recorte, para nunca ficarem escondidas) */
+/* Fotos surgindo com zoom suave */
 @media (prefers-reduced-motion:no-preference){
   .js .cortina:not(.visivel){transform:scale(.92)}
   .js .cortina{transition:opacity .9s ease,translate .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+}
+
+/* Faixa de números */
+.numeros{background:var(--escuro);color:var(--creme);display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;text-align:center;padding:3rem 1.5rem}
+.numero strong{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(3.2rem,11vw,6rem);line-height:1;color:var(--dourado)}
+.numero span{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--areia)}
+
+/* Títulos se montando */
+.js h2.montar .palavra{display:inline-block;white-space:nowrap}
+.js h2.montar .letra{display:inline-block;opacity:0;transform:translateY(.6em) rotate(8deg);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0) * 28ms)}
+.js h2.montar.montado .letra{opacity:1;transform:none}
+
+/* Seções que mudam de cor ao rolar */
+@supports (background:color-mix(in srgb,red 50%,blue)){
+  section.cor{background:color-mix(in srgb,var(--fim) calc(var(--p,1) * 100%),var(--ini))}
 }
 
 @media (min-width:601px){
@@ -35,6 +54,8 @@
 }
 @media (max-width:600px){
   .rolar{display:none}
+  .hero::before{background-position:65% center}
+  .hero::after{background:linear-gradient(180deg,rgba(35,24,21,.55),rgba(35,24,21,.92))}
 }
 
 /* Destaques: seção que gruda e desliza de lado (computador) */

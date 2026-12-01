@@ -28,7 +28,7 @@ img{max-width:100%}
 .acoes{margin-top:1.4rem}
 
 /* Hero */
-.hero{min-height:92vh;display:flex;align-items:center;padding:4rem 1.5rem;background:linear-gradient(90deg,rgba(35,24,21,.92),rgba(35,24,21,.65) 60%,rgba(35,24,21,.3)),url('/img/hero.png') center/cover no-repeat}
+.hero{min-height:92vh;display:flex;align-items:center;padding:4rem 1.5rem;background:linear-gradient(90deg,rgba(35,24,21,.92),rgba(35,24,21,.65) 60%,rgba(35,24,21,.3)),url('/img/hero.webp') center/cover no-repeat}
 .hero-conteudo{max-width:46rem}
 .hero-conteudo>*{animation:subir .8s both}
 .hero-conteudo>*:nth-child(2){animation-delay:.1s}
@@ -132,7 +132,7 @@ section{padding:5rem 4rem}
 .logo{font-size:1.25rem}
 .topo nav{display:flex;gap:1.1rem}
 .topo nav a{margin:0;font-size:.85rem}
-.hero{min-height:80vh;padding:3rem 1.25rem;background:linear-gradient(180deg,rgba(35,24,21,.55),rgba(35,24,21,.92)),url('/img/hero.png') 65% center/cover no-repeat}
+.hero{min-height:80vh;padding:3rem 1.25rem;background:linear-gradient(180deg,rgba(35,24,21,.55),rgba(35,24,21,.92)),url('/img/hero.webp') 65% center/cover no-repeat}
 .hero p{font-size:1.05rem;margin:1rem 0 1.5rem}
 .botoes{flex-direction:column;gap:.8rem}
 .botoes .botao{text-align:center}

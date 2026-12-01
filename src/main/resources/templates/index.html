@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title th:text="${nome}">Restaurante</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,8 +54,13 @@
     <span>Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ Rodízio ★ Buffet completo ★ Carnes na brasa ★ Chopp gelado ★ </span>
   </div></div>
 
+  <section class="numeros">
+    <div class="numero revelar"><strong class="num" data-n="6">6</strong><span>dias por semana</span></div>
+    <div class="numero revelar"><strong class="num" data-n="2">2</strong><span>turnos: almoço e jantar</span></div>
+  </section>
+
   <section class="split" id="sobre">
-    <img class="revelar cortina zoom" th:src="@{/img/fachada.png}" alt="Fachada da churrascaria" loading="lazy">
+    <img class="revelar cortina zoom" th:src="@{/img/fachada.webp}" alt="Fachada da churrascaria" loading="lazy">
     <div class="split-texto revelar">
       <h2>Do fogo<br>para a mesa</h2>
       <p>Aqui o churrasco é feito do jeito que a gente gosta: carnes selecionadas, assadas na brasa e servidas direto do espeto, no seu ponto.</p>
@@ -63,7 +69,7 @@
     </div>
   </section>
 
-  <section class="destaques" id="destaques">
+  <section class="destaques cor" id="destaques" style="--ini:var(--creme);--fim:var(--areia)">
     <h2 class="revelar">Direto da brasa</h2>
     <div class="abas revelar">
       <button class="aba ativa" data-f="todos">Todos</button>
@@ -71,11 +77,11 @@
       <button class="aba" data-f="buffet">Buffet</button>
     </div>
     <div class="cards">
-      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/espeto.png}" alt="Espeto de carne" loading="lazy"><span class="tag">Rodízio</span></div><div class="card-texto"><h3>Espetos no rodízio</h3><p>Cortes servidos na mesa, direto do espeto.</p></div></div>
-      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/linguica.png}" alt="Linguiças grelhadas" loading="lazy"><span class="tag">Brasa</span></div><div class="card-texto"><h3>Linguiça na brasa</h3><p>Grelhada no ponto, dourada por fora.</p></div></div>
-      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/bife.png}" alt="Bife com batatas" loading="lazy"><span class="tag">Cortes</span></div><div class="card-texto"><h3>Cortes especiais</h3><p>Carnes selecionadas, com acompanhamentos.</p></div></div>
-      <div class="card" data-c="buffet"><div class="foto"><img class="zoom" th:src="@{/img/buffet.png}" alt="Buffet quente" loading="lazy"><span class="tag">Buffet</span></div><div class="card-texto"><h3>Pratos quentes</h3><p>Arroz, acompanhamentos e fritas na hora.</p></div></div>
-      <div class="card" data-c="buffet"><div class="foto"><img class="zoom" th:src="@{/img/saladas.png}" alt="Buffet de saladas" loading="lazy"><span class="tag">Buffet</span></div><div class="card-texto"><h3>Saladas</h3><p>Folhas, legumes e complementos.</p></div></div>
+      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/espeto.webp}" alt="Espeto de carne" loading="lazy"><span class="tag">Rodízio</span></div><div class="card-texto"><h3>Espetos no rodízio</h3><p>Cortes servidos na mesa, direto do espeto.</p></div></div>
+      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/linguica.webp}" alt="Linguiças grelhadas" loading="lazy"><span class="tag">Brasa</span></div><div class="card-texto"><h3>Linguiça na brasa</h3><p>Grelhada no ponto, dourada por fora.</p></div></div>
+      <div class="card" data-c="rodizio"><div class="foto"><img class="zoom" th:src="@{/img/bife.webp}" alt="Bife com batatas" loading="lazy"><span class="tag">Cortes</span></div><div class="card-texto"><h3>Cortes especiais</h3><p>Carnes selecionadas, com acompanhamentos.</p></div></div>
+      <div class="card" data-c="buffet"><div class="foto"><img class="zoom" th:src="@{/img/buffet.webp}" alt="Buffet quente" loading="lazy"><span class="tag">Buffet</span></div><div class="card-texto"><h3>Pratos quentes</h3><p>Arroz, acompanhamentos e fritas na hora.</p></div></div>
+      <div class="card" data-c="buffet"><div class="foto"><img class="zoom" th:src="@{/img/saladas.webp}" alt="Buffet de saladas" loading="lazy"><span class="tag">Buffet</span></div><div class="card-texto"><h3>Saladas</h3><p>Folhas, legumes e complementos.</p></div></div>
     </div>
   </section>
 
@@ -83,15 +89,15 @@
     <div class="pin-box">
       <h2>Destaques da casa</h2>
       <div class="posters-grade">
-        <img class="zoom" th:src="@{/img/chamas.png}" alt="Qualidade pura, sabor único">
-        <img class="zoom" th:src="@{/img/chopp.png}" alt="O chopp mais gelado da cidade">
-        <img class="zoom" th:src="@{/img/tropeiro.png}" alt="Tropeiro, só se for da Porto">
+        <img class="zoom" th:src="@{/img/chamas.webp}" alt="Qualidade pura, sabor único">
+        <img class="zoom" th:src="@{/img/chopp.webp}" alt="O chopp mais gelado da cidade">
+        <img class="zoom" th:src="@{/img/tropeiro.webp}" alt="Tropeiro, só se for da Porto">
       </div>
       <div class="pin-barra"><span></span></div>
     </div>
   </section>
 
-  <section class="reserva" id="reserva">
+  <section class="reserva cor" id="reserva" style="--ini:var(--escuro);--fim:var(--tijolo)">
     <h2 class="revelar">Reserve sua mesa</h2>
     <form id="formReserva" class="revelar" th:data-zap="${whatsapp}">
       <input id="rNome" placeholder="Seu nome" aria-label="Seu nome" required>
@@ -104,16 +110,16 @@
     </form>
   </section>
 
-  <section class="galeria" id="ambiente">
+  <section class="galeria cor" id="ambiente" style="--ini:var(--tijolo);--fim:var(--verde)">
     <h2 class="revelar">Nosso ambiente</h2>
     <div class="grade">
-      <img class="revelar cortina zoom" th:src="@{/img/salao.png}" alt="Salão" loading="lazy">
-      <img class="revelar cortina zoom" th:src="@{/img/ambiente.png}" alt="Salão e buffet" loading="lazy">
-      <img class="revelar cortina zoom" th:src="@{/img/picanha.png}" alt="Picanha na mesa" loading="lazy">
+      <img class="revelar cortina zoom" th:src="@{/img/salao.webp}" alt="Salão" loading="lazy">
+      <img class="revelar cortina zoom" th:src="@{/img/ambiente.webp}" alt="Salão e buffet" loading="lazy">
+      <img class="revelar cortina zoom" th:src="@{/img/picanha.webp}" alt="Picanha na mesa" loading="lazy">
     </div>
   </section>
 
-  <section class="info" id="contato">
+  <section class="info cor" id="contato" style="--ini:var(--creme);--fim:var(--areia)">
     <div class="info-texto revelar">
       <h2>Horários</h2>
       <p th:text="${horarioAlmoco}">Almoço</p>
