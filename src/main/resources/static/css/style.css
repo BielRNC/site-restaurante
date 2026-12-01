@@ -109,8 +109,11 @@ img{max-width:100%}
 .mapa iframe{width:100%;height:100%;min-height:340px;border:0;border-radius:1rem;box-shadow:12px 12px 0 var(--dourado)}
 
 footer{background:var(--escuro);color:var(--areia);text-align:center;padding:2rem 1.5rem}
-.zap{position:fixed;right:1.2rem;bottom:1.2rem;background:#25d366;color:#fff;padding:.8rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:30;transition:transform .2s}
+
+/* Botão flutuante do WhatsApp */
+.zap{position:fixed;right:1.2rem;bottom:1.2rem;background:#25d366;color:#fff;padding:.8rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:30;transition:transform .2s,opacity .25s}
 .zap:hover{transform:scale(1.07)}
+.zap.oculto{opacity:0;pointer-events:none;transform:scale(.85)}
 
 /* Foto ampliada */
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:60;cursor:zoom-out}
@@ -140,18 +143,32 @@ section{padding:3rem 1.25rem}
 .split{gap:1.5rem}
 .split img{height:220px;box-shadow:8px 8px 0 var(--areia)}
 #sobre img{height:380px;object-position:center 20%}
+
 .cards{grid-template-columns:repeat(2,1fr);gap:.8rem}
 .foto img{height:110px}
 .card-texto{padding:.8rem}
 .card h3{font-size:1.1rem}
 .card-texto p{font-size:.82rem;line-height:1.4}
 .tag{font-size:.6rem;top:.5rem;left:.5rem}
+.card.solo{grid-column:span 2}
+.card.solo .foto img{height:170px}
+
 .posters-grade{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.8rem}
 .posters-grade img{scroll-snap-align:center}
+
+/* Formulário de reserva */
+.linha{grid-template-columns:1fr 1fr;gap:.8rem}
+.linha select{grid-column:span 2}
+#formReserva input,#formReserva select{font-size:1rem;min-width:0}
+#formReserva .botao{justify-self:stretch;text-align:center}
+
 .grade{grid-template-columns:repeat(2,1fr);gap:.6rem}
 .grade img{height:140px}
 .grade img:first-child{grid-column:span 2;height:200px}
 .mapa iframe{min-height:260px;box-shadow:8px 8px 0 var(--dourado)}
 footer{padding-bottom:5rem}
-.zap{right:1rem;bottom:1rem;padding:.65rem 1rem;font-size:.9rem}
+
+/* WhatsApp flutuante: só o ícone, em círculo */
+.zap{right:1rem;bottom:1rem;width:3.2rem;height:3.2rem;padding:0;display:grid;place-items:center;font-size:1.5rem}
+.zap-txt{display:none}
 }

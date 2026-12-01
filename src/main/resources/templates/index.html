@@ -140,7 +140,7 @@
 </main>
 
 <footer><p>© <span th:text="${nome}">Restaurante</span> - Todos os direitos reservados</p></footer>
-<a class="zap" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|">💬 WhatsApp</a>
+<a class="zap" th:href="|https://wa.me/${whatsapp}?text=Ol%C3%A1!%20Vim%20pelo%20site|" aria-label="Chamar no WhatsApp">💬<span class="zap-txt"> WhatsApp</span></a>
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 
 <script>
@@ -154,6 +154,16 @@ addEventListener('scroll', function () {
   document.getElementById('progresso').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
 });
 
+// Cards: se sobrar um sozinho na linha, ele ocupa a linha toda (celular)
+function ajustarCards() {
+  var vis = Array.prototype.filter.call(document.querySelectorAll('.card'), function (c) {
+    return !c.classList.contains('oculto');
+  });
+  vis.forEach(function (c, i) {
+    c.classList.toggle('solo', vis.length % 2 === 1 && i === vis.length - 1);
+  });
+}
+
 // Abas do cardápio
 document.querySelectorAll('.aba').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -162,8 +172,19 @@ document.querySelectorAll('.aba').forEach(function (b) {
     document.querySelectorAll('.card').forEach(function (c) {
       c.classList.toggle('oculto', b.dataset.f !== 'todos' && c.dataset.c !== b.dataset.f);
     });
+    ajustarCards();
   });
 });
+ajustarCards();
+
+// Botão flutuante do WhatsApp some no formulário e no contato (que já têm botões)
+var zap = document.querySelector('.zap');
+var secoesSemZap = ['reserva', 'contato'].map(function (id) { return document.getElementById(id); });
+var ioZap = new IntersectionObserver(function (es) {
+  es.forEach(function (e) { e.target._v = e.isIntersecting; });
+  zap.classList.toggle('oculto', secoesSemZap.some(function (s) { return s._v; }));
+}, { threshold: 0.1 });
+secoesSemZap.forEach(function (s) { ioZap.observe(s); });
 
 // Foto ampliada
 var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
