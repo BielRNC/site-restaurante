@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" th:href="@{/css/style.css}">
 <link rel="stylesheet" th:href="@{/css/scroll.css}">
+<link rel="stylesheet" th:href="@{/css/marca.css}">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -25,7 +26,9 @@
 </nav>
 
 <header class="topo">
-  <span class="logo" th:text="${nome}">Restaurante</span>
+  <a class="marca" href="#topo" aria-label="Churrascaria Porto Alegre, início">
+    <img th:src="@{/img/logo.webp}" alt="Churrascaria Porto Alegre" width="900" height="408">
+  </a>
   <nav>
     <a href="#sobre">Sobre</a>
     <a href="#destaques">Pratos</a>

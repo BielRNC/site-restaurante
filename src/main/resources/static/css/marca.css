@@ -1,0 +1,40 @@
+/* Marca: placa que desce da barra do topo */
+.topo{overflow:visible;min-height:66px;background:var(--escuro);backdrop-filter:none}
+.topo>nav{margin-left:auto}
+
+.marca{
+  position:absolute;top:0;left:1.5rem;z-index:25;display:block;
+  width:250px;padding:.7rem 1rem .9rem;
+  background:var(--escuro);
+  border-radius:0 0 1.4rem 1.4rem;
+  border-bottom:4px solid var(--dourado);
+  box-shadow:0 16px 28px rgba(0,0,0,.5);
+  transform-origin:top center;
+  transition:transform .3s ease;
+}
+.marca img{display:block;width:100%;height:auto}
+.marca:hover{transform:rotate(-1.5deg)}
+.marca:focus-visible{outline:2px solid var(--dourado);outline-offset:4px}
+
+/* Chegada: a placa desce e dá um quique (só ao abrir a página) */
+@media (prefers-reduced-motion:no-preference){
+  .marca{animation:pendurar 1s cubic-bezier(.3,1.4,.5,1) .15s backwards}
+  @keyframes pendurar{from{transform:translateY(-110%)}to{transform:none}}
+}
+
+/* Computador */
+@media (min-width:800px){
+  .marca{left:4rem}
+  .topo{padding-right:4rem}
+}
+@media (min-width:601px){
+  .topo.escondido{transform:translateY(-250%)}
+}
+
+/* Telas menores: placa centralizada no topo, menu embaixo */
+@media (max-width:760px){
+  .topo{flex-direction:column;align-items:center;gap:.5rem;padding:0 1rem .7rem}
+  .topo>nav{margin:0;display:flex;gap:1.1rem}
+  .topo nav a{margin-left:0;font-size:.85rem}
+  .marca{position:static;width:190px;margin:0 auto}
+}
